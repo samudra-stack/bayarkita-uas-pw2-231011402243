@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BayarKita - aplikasi web simulasi pembayaran tagihan multi-layanan dan pengisian pulsa. Project UAS Pemrograman Web 2.">
+  <title>BayarKita - Bayar Tagihan & Isi Pulsa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <!-- Ikon SVG (sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.6L14.4 21l-2.4-1.6L9.6 21l-2.3-1.6L5 21z"/><path d="M8.5 8h7M8.5 12h7"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9.5V15"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12l2-4"/><path d="M12 8v4.5l3 1.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.2 4.2-4.8 7.5-4.8s6.1 1.6 7.5 4.8"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 1 1-13 0C5.5 10 12 3 12 3z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13.5 6v2M13.5 11v2M13.5 16v2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19a1 1 0 0 1 1 1v1"/><path d="M3 7.5V18a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 7.5z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.8v5.7c0 4.8-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.7-7.5-9.5V5.8z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4h5v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M4.5 9.5V19M9.5 9.5V19M14.5 9.5V19M19.5 9.5V19M2.5 19.5h19"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v.01M13.5 20.5v.01M17.5 17.5h3v3h-3z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 5.5 3.5h13L20 7.5a3.2 3.2 0 0 1-6.4 0 3.2 3.2 0 0 1-6.4 0A3.2 3.2 0 0 1 4 7.5z"/><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg><use href="#i-wallet"/></svg></div>
+        <div>
+          <p class="brand-name">Bayar<span>Kita</span></p>
+          <p class="brand-tag">Bayar semua, tanpa ribet</p>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-item is-active" data-section="dashboard" aria-current="page"><svg><use href="#i-home"/></svg><span>Beranda</span></button>
+        <button class="nav-item" data-section="tagihan"><svg><use href="#i-receipt"/></svg><span>Bayar Tagihan</span></button>
+        <button class="nav-item" data-section="spp"><svg><use href="#i-grad"/></svg><span>Biaya Kuliah / SPP</span></button>
+        <button class="nav-item" data-section="pulsa"><svg><use href="#i-phone"/></svg><span>Pulsa &amp; Paket Data</span></button>
+        <button class="nav-item" data-section="riwayat"><svg><use href="#i-history"/></svg><span>Riwayat Transaksi</span></button>
+        <button class="nav-item" data-section="profil"><svg><use href="#i-user"/></svg><span>Profil &amp; Bantuan</span></button>
+      </nav>
+
+      <div class="side-card">
+        <svg class="side-card-icon"><use href="#i-shield"/></svg>
+        <p class="side-card-title">Simulasi aman</p>
+        <p class="side-card-text">Aplikasi demo UAS Pemrograman Web 2. Semua transaksi hanya simulasi, tidak ada uang sungguhan.</p>
+      </div>
+
+      <p class="side-foot">Muhammad Ridho Irfani<br>NIM 231011402243</p>
+    </aside>
+
+    <div class="content-wrap">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Beranda</h1>
+          <p id="page-subtitle">Selamat datang kembali di BayarKita</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="icon-btn" aria-label="Ganti mode gelap atau terang" title="Mode gelap / terang">
+            <svg class="icon-sun"><use href="#i-sun"/></svg>
+            <svg class="icon-moon"><use href="#i-moon"/></svg>
+          </button>
+          <button class="profile-chip" data-goto="profil" aria-label="Buka profil">
+            <span class="avatar" id="avatar-initials">MR</span>
+            <span class="profile-chip-text">
+              <strong id="profile-name-chip">Muhammad Ridho Irfani</strong>
+              <small id="profile-email-chip">ridhoirfan115@gmail.com</small>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+
+        <section class="page is-active" id="page-dashboard" aria-label="Beranda">
+          <div class="hero">
+            <div class="hero-text">
+              <p class="hero-eyebrow">Promo bulan ini</p>
+              <h2>Bayar tagihan apa pun,<br>selesai dalam hitungan detik.</h2>
+              <p class="hero-desc">Listrik, air, internet, SPP kuliah, sampai pulsa. Cek tagihan, pilih metode bayar, struk langsung jadi.</p>
+              <div class="hero-actions">
+                <button class="btn btn-light" data-goto="tagihan">Bayar Tagihan</button>
+                <button class="btn btn-ghost-light" data-goto="spp">Cek SPP Kuliah</button>
+              </div>
+            </div>
+            <div class="balance-card">
+              <div class="balance-head">
+                <span><svg><use href="#i-wallet"/></svg> Saldo BayarKita</span>
+                <span class="badge badge-soft">Simulasi</span>
+              </div>
+              <p class="balance-amount" id="balance-amount">Rp0</p>
+              <p class="balance-note">Saldo demo untuk keperluan tampilan dashboard.</p>
+              <button class="btn btn-light btn-sm" id="topup-btn"><svg><use href="#i-plus"/></svg> Isi Saldo</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <span class="stat-icon tone-teal"><svg><use href="#i-chart"/></svg></span>
+              <div><p class="stat-label">Pengeluaran bulan ini</p><p class="stat-value" id="stat-spending">Rp0</p></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon tone-blue"><svg><use href="#i-receipt"/></svg></span>
+              <div><p class="stat-label">Total transaksi</p><p class="stat-value" id="stat-count">0 transaksi</p></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon tone-amber"><svg><use href="#i-grad"/></svg></span>
+              <div><p class="stat-label">Sisa tagihan SPP kamu</p><p class="stat-value" id="stat-spp">-</p></div>
+            </article>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Layanan Cepat</h3>
+              <p>Pilih layanan yang ingin kamu bayar</p>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-item" data-quick-bill="pln"><span class="quick-icon tone-amber"><svg><use href="#i-bolt"/></svg></span>Listrik PLN</button>
+              <button class="quick-item" data-quick-bill="pdam"><span class="quick-icon tone-blue"><svg><use href="#i-drop"/></svg></span>Air PDAM</button>
+              <button class="quick-item" data-quick-bill="internet"><span class="quick-icon tone-violet"><svg><use href="#i-wifi"/></svg></span>Internet</button>
+              <button class="quick-item" data-quick-bill="seminar"><span class="quick-icon tone-rose"><svg><use href="#i-ticket"/></svg></span>Seminar / Event</button>
+              <button class="quick-item" data-goto="spp"><span class="quick-icon tone-teal"><svg><use href="#i-grad"/></svg></span>Biaya Kuliah</button>
+              <button class="quick-item" data-goto="pulsa"><span class="quick-icon tone-green"><svg><use href="#i-phone"/></svg></span>Pulsa &amp; Data</button>
+            </div>
+          </div>
+
+          <div class="dashboard-columns">
+            <div class="card">
+              <div class="card-head card-head-row">
+                <div><h3>Transaksi Terakhir</h3><p>Riwayat pembayaran terbarumu</p></div>
+                <button class="btn btn-outline btn-sm" data-goto="riwayat">Lihat Semua</button>
+              </div>
+              <div id="recent-transactions"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Pengeluaran per Kategori</h3>
+                <p>Dari seluruh riwayat transaksi</p>
+              </div>
+              <div id="spending-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-tagihan" aria-label="Bayar tagihan">
+          <div class="category-tabs" role="tablist" aria-label="Kategori tagihan" id="bill-category-tabs">
+            <button class="category-tab is-active" role="tab" aria-selected="true" data-category="pln"><svg><use href="#i-bolt"/></svg>Listrik PLN</button>
+            <button class="category-tab" role="tab" aria-selected="false" data-category="pdam"><svg><use href="#i-drop"/></svg>Air PDAM</button>
+            <button class="category-tab" role="tab" aria-selected="false" data-category="internet"><svg><use href="#i-wifi"/></svg>Internet</button>
+            <button class="category-tab" role="tab" aria-selected="false" data-category="seminar"><svg><use href="#i-ticket"/></svg>Seminar / Event</button>
+          </div>
+
+          <div class="two-columns">
+            <div class="card">
+              <div class="card-head">
+                <h3 id="bill-form-title">Cek Tagihan Listrik PLN</h3>
+                <p>Masukkan nomor pelanggan, lalu cek tagihannya</p>
+              </div>
+              <form id="bill-form" novalidate>
+                <label class="field-label" for="bill-input" id="bill-input-label">Nomor Pelanggan / ID Pelanggan</label>
+                <input class="field-input" id="bill-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 512345678901" aria-describedby="bill-hint bill-error">
+                <p class="field-hint" id="bill-hint">Masukkan 12 digit ID pelanggan PLN.</p>
+                <p class="field-error" id="bill-error" role="alert"></p>
+                <button class="btn btn-primary btn-block" type="submit" id="bill-check-btn">
+                  <svg><use href="#i-search"/></svg><span>Cek Tagihan</span>
+                </button>
+              </form>
+              <details class="demo-box">
+                <summary>Lihat nomor demo untuk pengujian</summary>
+                <div id="bill-demo-list"></div>
+              </details>
+            </div>
+
+            <div class="card result-card" id="bill-result-card">
+              <div class="empty-state" id="bill-empty">
+                <span class="empty-icon"><svg><use href="#i-receipt"/></svg></span>
+                <h3>Belum ada tagihan dicek</h3>
+                <p>Hasil cek tagihan akan tampil di sini, lengkap dengan rincian dan total yang harus dibayar.</p>
+              </div>
+              <div id="bill-result"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-spp" aria-label="Biaya kuliah dan SPP">
+          <div class="two-columns spp-top">
+            <div class="card">
+              <div class="card-head">
+                <h3>Cek Tagihan Semester</h3>
+                <p>Masukkan NIM untuk melihat daftar cicilan satu semester</p>
+              </div>
+              <form id="spp-form" novalidate>
+                <label class="field-label" for="spp-nim">Nomor Induk Mahasiswa (NIM)</label>
+                <input class="field-input" id="spp-nim" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Contoh: 231011402243" aria-describedby="spp-nim-error">
+                <p class="field-hint">NIM terdiri dari 12 digit angka.</p>
+                <p class="field-error" id="spp-nim-error" role="alert"></p>
+                <button class="btn btn-primary btn-block" type="submit" id="spp-check-btn">
+                  <svg><use href="#i-search"/></svg><span>Lihat Tagihan Semester</span>
+                </button>
+              </form>
+              <details class="demo-box">
+                <summary>Lihat NIM demo untuk pengujian</summary>
+                <div id="spp-demo-list"></div>
+              </details>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Cek per Kode Tagihan</h3>
+                <p>Punya nomor tagihan tertentu? Lihat detailnya di sini</p>
+              </div>
+              <form id="spp-code-form" novalidate>
+                <label class="field-label" for="spp-code">Nomor / Kode Tagihan</label>
+                <input class="field-input" id="spp-code" type="text" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="Contoh: 986248962486438" aria-describedby="spp-code-error">
+                <p class="field-hint">Kode tagihan terdiri dari 15 digit angka.</p>
+                <p class="field-error" id="spp-code-error" role="alert"></p>
+                <button class="btn btn-outline btn-block" type="submit" id="spp-code-btn">
+                  <svg><use href="#i-search"/></svg><span>Lihat Detail Tagihan</span>
+                </button>
+              </form>
+              <div id="spp-code-result"></div>
+            </div>
+          </div>
+
+          <div id="spp-result"></div>
+        </section>
+
+        <section class="page" id="page-pulsa" aria-label="Pulsa dan paket data">
+          <div class="pulsa-layout">
+            <div class="card">
+              <div class="card-head">
+                <h3>Isi Pulsa &amp; Paket Data</h3>
+                <p>Provider terdeteksi otomatis dari awalan nomor HP</p>
+              </div>
+              <label class="field-label" for="phone-input">Nomor HP Tujuan</label>
+              <input class="field-input" id="phone-input" type="tel" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="Contoh: 081234567890" aria-describedby="phone-error">
+              <p class="field-hint" id="phone-hint">Nomor 10 sampai 13 digit, diawali 08.</p>
+              <p class="field-error" id="phone-error" role="alert"></p>
+
+              <p class="field-label">Provider</p>
+              <div class="provider-grid" id="provider-grid"></div>
+
+              <div class="segmented" role="tablist" aria-label="Jenis pengisian">
+                <button class="segment is-active" role="tab" aria-selected="true" data-pulsa-mode="pulsa">Pulsa</button>
+                <button class="segment" role="tab" aria-selected="false" data-pulsa-mode="paket">Paket Data</button>
+              </div>
+
+              <div id="pulsa-nominal-wrap">
+                <p class="field-label">Pilih Nominal Pulsa</p>
+                <div class="nominal-grid" id="nominal-grid"></div>
+                <label class="field-label" for="custom-nominal">Atau nominal lain (minimal Rp5.000)</label>
+                <input class="field-input" id="custom-nominal" type="number" min="5000" step="1000" placeholder="Contoh: 75000">
+              </div>
+
+              <div id="paket-wrap" hidden>
+                <p class="field-label">Pilih Paket Data</p>
+                <div class="package-list" id="package-list"></div>
+              </div>
+            </div>
+
+            <aside class="card preview-card">
+              <div class="card-head">
+                <h3>Ringkasan Pembelian</h3>
+                <p>Periksa lagi sebelum membayar</p>
+              </div>
+              <div id="pulsa-preview"></div>
+              <button class="btn btn-primary btn-block" id="pulsa-pay-btn">Lanjut ke Pembayaran</button>
+              <p class="preview-note">Biaya admin pulsa dan paket data sebesar Rp1.500 per transaksi.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-riwayat" aria-label="Riwayat transaksi">
+          <div class="card">
+            <div class="card-head card-head-row">
+              <div>
+                <h3>Riwayat Transaksi</h3>
+                <p>Tersimpan otomatis di browser kamu (localStorage)</p>
+              </div>
+              <button class="btn btn-danger-outline btn-sm" id="clear-history-btn"><svg><use href="#i-trash"/></svg> Hapus Riwayat</button>
+            </div>
+            <div class="history-tools">
+              <div class="search-box">
+                <svg><use href="#i-search"/></svg>
+                <input type="search" id="history-search" placeholder="Cari nama layanan, nomor, atau ID transaksi" aria-label="Cari riwayat transaksi">
+              </div>
+              <select id="history-filter" class="field-select" aria-label="Filter kategori transaksi">
+                <option value="semua">Semua kategori</option>
+                <option value="Tagihan">Tagihan</option>
+                <option value="Biaya Kuliah">Biaya Kuliah</option>
+                <option value="Pulsa &amp; Paket">Pulsa &amp; Paket</option>
+                <option value="Saldo">Saldo</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Layanan</th>
+                    <th>Nomor / Tujuan</th>
+                    <th>Metode</th>
+                    <th class="num">Total</th>
+                    <th>Status</th>
+                    <th><span class="sr-only">Aksi</span></th>
+                  </tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+              </table>
+            </div>
+            <div id="history-empty"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-profil" aria-label="Profil dan bantuan">
+          <div class="two-columns">
+            <div class="card">
+              <div class="card-head">
+                <h3>Profil Pengguna</h3>
+                <p>Login simulasi, data tersimpan di localStorage</p>
+              </div>
+              <div class="profile-summary">
+                <span class="avatar avatar-lg" id="profile-avatar">MR</span>
+                <div>
+                  <p class="profile-summary-name" id="profile-summary-name">Muhammad Ridho Irfani</p>
+                  <p class="profile-summary-meta" id="profile-summary-meta">NIM 231011402243 - Teknik Informatika</p>
+                </div>
+              </div>
+              <form id="profile-form" novalidate>
+                <label class="field-label" for="profile-name">Nama lengkap</label>
+                <input class="field-input" id="profile-name" type="text" autocomplete="name">
+                <label class="field-label" for="profile-email">Email</label>
+                <input class="field-input" id="profile-email" type="email" autocomplete="email">
+                <p class="field-error" id="profile-error" role="alert"></p>
+                <button class="btn btn-primary btn-block" type="submit">Simpan Profil</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Bantuan / FAQ</h3>
+                <p>Pertanyaan yang sering ditanyakan</p>
+              </div>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Apakah pembayaran di BayarKita menggunakan uang sungguhan?</summary>
+                  <p>Tidak. BayarKita adalah aplikasi simulasi untuk Project UAS Pemrograman Web 2. Semua tagihan, saldo, dan transaksi hanya data dummy di sisi klien.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Kenapa nomor pelanggan saya tidak ditemukan?</summary>
+                  <p>Karena datanya simulasi, hanya nomor demo yang terdaftar di aplikasi yang bisa dicek. Gunakan daftar nomor demo di setiap halaman untuk pengujian.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Bagaimana cara membayar beberapa cicilan SPP sekaligus?</summary>
+                  <p>Buka menu Biaya Kuliah / SPP, masukkan NIM, centang cicilan yang ingin dibayar, lalu klik tombol bayar. Totalnya terhitung otomatis.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Di mana riwayat transaksi saya disimpan?</summary>
+                  <p>Riwayat disimpan di localStorage browser. Data tetap ada setelah halaman dimuat ulang, dan bisa dihapus lewat tombol Hapus Riwayat.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Bagaimana cara mencetak bukti pembayaran?</summary>
+                  <p>Setelah pembayaran berhasil, struk akan muncul. Klik tombol Cetak Struk, atau buka lagi struknya dari halaman Riwayat Transaksi.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <p>BayarKita - Project UAS Pemrograman Web 2 - Muhammad Ridho Irfani (231011402243). Aplikasi simulasi, bukan layanan pembayaran sungguhan.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navigasi mobile">
+    <button class="mobile-nav-item is-active" data-section="dashboard"><svg><use href="#i-home"/></svg><span>Beranda</span></button>
+    <button class="mobile-nav-item" data-section="tagihan"><svg><use href="#i-receipt"/></svg><span>Tagihan</span></button>
+    <button class="mobile-nav-item" data-section="spp"><svg><use href="#i-grad"/></svg><span>SPP</span></button>
+    <button class="mobile-nav-item" data-section="pulsa"><svg><use href="#i-phone"/></svg><span>Pulsa</span></button>
+    <button class="mobile-nav-item" data-section="riwayat"><svg><use href="#i-history"/></svg><span>Riwayat</span></button>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
